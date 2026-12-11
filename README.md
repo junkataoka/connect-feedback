@@ -5,6 +5,14 @@ Two agents for Microsoft Connect:
 - **`perspective`** — write perspective feedback *for a colleague* (bilingual, cultural-principles framing).
 - **`connect`** — write your own Connect self-feedback (Goals + 2 reflection answers, grounded in WorkIQ + received Perspectives). See [`.github/agents/connect.agent.md`](.github/agents/connect.agent.md).
 
+### Automated Connect draft → draft PR
+
+`scripts/connect_draft.sh` gathers LLM-wiki evidence (`~/notes-md` meetings, sessions, worknotes) since the last draft, runs the `connect` agent headless via `copilot -p`, and opens a **draft PR** with the new `generated_connects/*.md` and a checklist of `[TODO]` gaps to fill.
+
+- Scheduled by launchd ~3 weeks before each Connect: `scripts/install_schedule.sh --install` (default May 1 and Nov 20, 09:00; override with `CONNECT_DATES="5-1 11-20"`). Status: `--status`. Log: `/tmp/connect-draft.log`.
+- Run on demand: `scripts/connect_draft.sh [--since YYYY-MM-DD] [--dry-run] [--no-pr]`.
+- WorkIQ is not available headless, so the wiki is the evidence source. Missing facts become `[TODO]`s; nothing is invented.
+
 ---
 
 ## Perspective Generator
